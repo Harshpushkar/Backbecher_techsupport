@@ -1,65 +1,159 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="min-h-screen bg-white">
+      <div className="mx-auto flex min-h-screen max-w-6xl flex-col justify-between px-6 py-10 lg:px-8">
+        <header className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-black text-sm font-semibold text-white shadow-md shadow-black/40">
+              B
+            </div>
+            <div className="flex flex-col">
+              <span className="text-sm font-semibold tracking-tight text-neutral-900">
+                BunkerOS
+              </span>
+              <span className="text-xs text-neutral-500">
+                Strategic Attendance Simulator
+              </span>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/login"
+              className="text-sm font-medium text-neutral-700 transition hover:text-black"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+              Login
+            </Link>
+            <Link href="/dashboard">
+              <Button size="sm">Try Demo</Button>
+            </Link>
+          </div>
+        </header>
+
+        <main className="mt-12 flex flex-1 flex-col items-center gap-12 lg:mt-16 lg:flex-row">
+          <section className="flex-1 space-y-8">
+            <Badge tone="neutral" className="bg-white shadow-sm">
+              Built for students who like to plan their bunks
+            </Badge>
+            <div className="space-y-5">
+              <h1 className="text-balance text-4xl font-semibold tracking-tight text-neutral-900 sm:text-5xl lg:text-6xl">
+                Bunk Smart.{" "}
+                <span className="text-black">Stay Above 75%.</span>
+              </h1>
+              <p className="max-w-xl text-sm text-neutral-600 sm:text-base">
+                BunkerOS turns attendance into a live simulation. Test every
+                hypothetical bunk, see how your percentage reacts, and find the
+                safest day to disappear from class.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link href="/login">
+                <Button size="lg">Login with College ID</Button>
+              </Link>
+              <Link href="/dashboard">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="bg-white/80 backdrop-blur"
+                >
+                  Try demo dashboard
+                </Button>
+              </Link>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-4 text-xs text-neutral-500">
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-neutral-900" />
+                Predict safe bunks before you take them
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-neutral-500" />
+                See risk level for every single date
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-neutral-300" />
+                Designed to feel like a premium EdTech SaaS
+              </div>
+            </div>
+          </section>
+
+          <section className="flex-1">
+            <Card className="mx-auto w-full max-w-md border-neutral-200 bg-black text-white shadow-2xl shadow-black/40">
+              <CardHeader className="flex flex-row items-center justify-between">
+                <div>
+                  <CardTitle className="text-sm text-white">
+                    Demo snapshot
+                  </CardTitle>
+                  <CardDescription className="text-xs text-neutral-300">
+                    Generated by the Strategic Attendance Engine
+                  </CardDescription>
+                </div>
+                <Badge tone="success" className="bg-white/10 text-white">
+                  Above 75%
+                </Badge>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid grid-cols-2 gap-4 text-xs">
+                  <div className="rounded-xl bg-neutral-900/40 p-3">
+                    <div className="text-neutral-300">Current attendance</div>
+                    <div className="mt-2 text-2xl font-semibold text-white">
+                      82.3%
+                    </div>
+                    <div className="mt-1 text-[11px] text-neutral-300/80">
+                      Safe to bunk 3 more classes
+                    </div>
+                  </div>
+                  <div className="rounded-xl bg-neutral-900/40 p-3">
+                    <div className="text-neutral-300">Safest bunk date</div>
+                    <div className="mt-2 text-sm font-medium">
+                      18 Feb, Mon
+                    </div>
+                    <div className="mt-1 text-[11px] text-neutral-300">
+                      Projected after bunk: 78.1%
+                    </div>
+                  </div>
+                </div>
+                <div className="space-y-3 text-xs">
+                  <div className="flex items-center justify-between text-neutral-300">
+                    <span>Risk level</span>
+                    <span className="font-medium text-white">
+                      Mild · Watch high-risk days
+                    </span>
+                  </div>
+                  <div className="flex h-2.5 overflow-hidden rounded-full bg-neutral-800">
+                    <div className="h-full w-2/6 bg-white" />
+                    <div className="h-full w-2/6 bg-neutral-500" />
+                    <div className="h-full w-1/6 bg-neutral-700" />
+                    <div className="h-full w-1/6 bg-neutral-900" />
+                  </div>
+                  <div className="flex justify-between text-[11px] text-neutral-400">
+                    <span>Safe</span>
+                    <span>Risk</span>
+                    <span>Critical</span>
+                    <span>Optimal</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </section>
+        </main>
+
+        <footer className="mt-10 flex items-center justify-between border-t border-neutral-200 pt-6 text-xs text-neutral-500">
+          <span>© {new Date().getFullYear()} BunkerOS Labs</span>
+          <span className="hidden sm:inline">
+            Made for students who treat attendance like a strategy game.
+          </span>
+        </footer>
+      </div>
     </div>
   );
 }
